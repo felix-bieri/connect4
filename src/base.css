@@ -1,0 +1,70 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #f1f5f9;
+    color: #172554;
+    font-family: sans-serif;
+}
+
+.game {
+    width: min(100%, 42rem);
+}
+
+h1 {
+    margin: 20px;
+    text-align: center;
+    font-size: 40px;
+}
+
+#game-status {
+    min-height: 1.5em;
+    margin: 0 0 0.75rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.field:focus-visible,
+.game-actions button:focus-visible {
+    outline: 3px solid #172554;
+    outline-offset: 2px;
+}
+
+.field:disabled {
+    cursor: default;
+}
+
+.game-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.storage-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.storage-actions button {
+    background: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 5px;
+    background: #172554;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}

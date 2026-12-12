@@ -3,6 +3,8 @@
 A browser-based Connect Four game written in TypeScript, built as part of the
 Web-based Engineering (WBE) course at ZHAW.
 
+Play it here: [https://felix-bieri.github.io/vier-gewinnt/connect4.html](https://felix-bieri.github.io/connect4/connect4.html)
+
 ## Development
 
 ```bash

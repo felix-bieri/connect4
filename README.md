@@ -13,4 +13,5 @@ npm run build   # compile TypeScript
 npm start      # build and serve locally
 ```
 
-`npm start` serves the game locally at <http://localhost:3000/connect4.html>.
+`npm start` serves the game locally at <http://localhost:3000/>.
+

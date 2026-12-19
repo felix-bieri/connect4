@@ -1,15 +1,13 @@
 interface GameActionsProps {
     onNewGame: () => void;
-    onLoadGame: () => void;
-    onSaveGame: () => void;
+    onUndo: () => void;
 }
 
-export const GameActions = ({ onNewGame, onLoadGame, onSaveGame }: GameActionsProps) => {
+export const GameActions = ({ onNewGame, onUndo }: GameActionsProps) => {
     return (
         <div className="game-actions">
-            <button type="button" onClick={onNewGame}>Neues Spiel</button>
-            <button type="button" onClick={onLoadGame}>Spiel Laden vom Server</button>
-            <button type="button" onClick={onSaveGame}>Spiel Speichern vom Server</button>
+            <button type="button" onClick={onNewGame}>New Game</button>
+            <button type="button" onClick={onUndo}>Undo</button>
         </div>
     );
 };

@@ -1,4 +1,4 @@
-import { createInitialGameState, type GameState } from './state.js';
+import { createInitialGameState, Player, type GameState } from './state.js';
 import { playMove } from './game.js';
 import { loadGameState, saveGameState } from './gameService.js';
 import { loadGameStateFromLocalStorage, saveGameStateToLocalStorage } from './api/storageHandler.js';
@@ -65,13 +65,29 @@ export const App = () => {
         }
     };
 
+    const handleUndo = () => {
+        setGameState((prevState: GameState) => {
+            const nextGameState = structuredClone(prevState); // don't mutate!
+            const lastMove = nextGameState.moves.pop();
+
+            // Reset the board state and current player if there was a last move
+            if (lastMove) {
+                nextGameState.board[lastMove.row][lastMove.column] = Player.Empty;
+                nextGameState.currentPlayer = lastMove.player;
+                nextGameState.winner = null;
+                nextGameState.isDraw = false;
+            }
+            return nextGameState;
+        });
+    }
+
     return (
         <main className="game">
         <h1>Connect Four</h1>
         <GameStatus gameState={gameState} message={message} />
         <Board gameState={gameState} onColumnClick={makeMove} />
-        <GameActions onNewGame={handleNewGame} onLoadGame={handleLoadGame} onSaveGame={handleSaveGame} />
-        <StorageActions onLoadGame={handleLoadFromStorage} onSaveGame={handleSaveToStorage} />
+        <GameActions onNewGame={handleNewGame} onUndo={handleUndo} />
+        <StorageActions onLoadGameLocalStorage={handleLoadFromStorage} onSaveGameLocalStorage={handleSaveToStorage} onLoadGameServer={handleLoadGame} onSaveGameServer={handleSaveGame} />
         </main>
     );
 };

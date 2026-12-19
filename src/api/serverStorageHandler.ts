@@ -3,6 +3,15 @@ import { CONNECT4_API_KEY, CONNECT4_DATA_KEY } from './apiConfig.js';
 
 const dataUrl = `/api/data/${CONNECT4_DATA_KEY}?api-key=${encodeURIComponent(CONNECT4_API_KEY)}`;
 
+export const isServerStorageAvailable = async (): Promise<boolean> => {
+    try {
+        const response = await fetch(dataUrl, { method: 'HEAD' });
+        return response.ok;
+    } catch {
+        return false;
+    }
+};
+
 const isGameState = (value: unknown): value is GameState => {
     if (typeof value !== 'object' || value === null) {
         return false;

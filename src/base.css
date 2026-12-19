@@ -119,3 +119,9 @@ button {
 .storage-actions button:hover:not(:disabled) {
     background: #eef1f4;
 }
+
+.storage-unavailable-hint {
+    font-size: 0.8em;
+    font-weight: normal;
+    color: #999;
+}

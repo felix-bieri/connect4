@@ -1,6 +1,6 @@
 import { createInitialGameState, Player, type GameState } from './state.js';
 import { playMove } from './game.js';
-import { loadGameState, saveGameState } from './api/serverStorageHandler.js';
+import { isServerStorageAvailable, loadGameState, saveGameState} from './api/serverStorageHandler.js';
 import { loadGameStateFromLocalStorage, saveGameStateToLocalStorage } from './api/localStorageHandler.js';
 import { Board } from './components/Board.js';
 import { GameStatus } from './components/GameStatus.js';
@@ -11,9 +11,14 @@ const getErrorMessage = (error: unknown): string =>
 error instanceof Error ? error.message : 'Unknown error';
 
 export const App = () => {
-    const { useState } = React;
+    const { useState, useEffect } = React;
     const [gameState, setGameState] = useState<GameState>(createInitialGameState());
     const [message, setMessage] = useState<string | null>(null);
+    const [serverStorageAvailable, setServerStorageAvailable] = useState(false);
+
+    useEffect(() => {
+        isServerStorageAvailable().then(setServerStorageAvailable);
+    }, []);
 
     const makeMove = (column: number) => {
         setMessage(null);
@@ -88,7 +93,7 @@ export const App = () => {
         <GameActions onNewGame={handleNewGame} onUndo={handleUndo} canUndo={gameState.moves.length > 0} />
         <Board gameState={gameState} onColumnClick={makeMove} />
         <LocalStorageActions onLoadGameLocalStorage={handleLoadFromStorage} onSaveGameLocalStorage={handleSaveToStorage} />
-        <ServerStorageActions onLoadGameServer={handleLoadGame} onSaveGameServer={handleSaveGame} />
+        <ServerStorageActions onLoadGameServer={handleLoadGame} onSaveGameServer={handleSaveGame} serverStorageAvailable={serverStorageAvailable} />
         </main>
     );
 };

@@ -15,9 +15,9 @@ export const App = () => {
     const [gameState, setGameState] = useState<GameState>(createInitialGameState());
     const [message, setMessage] = useState<string | null>(null);
     const [serverStorageAvailable, setServerStorageAvailable] = useState(false);
-
+    
     useEffect(() => {
-        isServerStorageAvailable().then(setServerStorageAvailable);
+    isServerStorageAvailable().then(setServerStorageAvailable);
     }, []);
 
     const makeMove = (column: number) => {
@@ -94,6 +94,7 @@ export const App = () => {
         <Board gameState={gameState} onColumnClick={makeMove} />
         <LocalStorageActions onLoadGameLocalStorage={handleLoadFromStorage} onSaveGameLocalStorage={handleSaveToStorage} />
         <ServerStorageActions onLoadGameServer={handleLoadGame} onSaveGameServer={handleSaveGame} serverStorageAvailable={serverStorageAvailable} />
+        <a className="docs-link" href="https://github.com/felix-bieri/connect4#readme">Documentation</a>
         </main>
     );
 };

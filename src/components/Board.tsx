@@ -13,7 +13,7 @@ export const Board = ({ gameState, onColumnClick }: BoardProps) => {
         || gameState.board[0][column] !== Player.Empty;
 
     return (
-        <div className="board" role="grid" aria-label="Spielbrett mit 7 Spalten und 6 Reihen">
+        <div className="board" role="grid" aria-label="Game board with 7 columns and 6 rows">
             {gameState.board.map((row, rowIndex) => (
                 <div key={rowIndex} className="row" role="row">
                     {row.map((piece, columnIndex) => (

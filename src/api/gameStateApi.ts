@@ -107,5 +107,5 @@ app.use(function (req, res) {
 })
 
 app.listen(3000, () => {
-    console.log("Vier gewinnt läuft unter http://localhost:3000")
+    console.log("Connect Four is running at http://localhost:3000")
 })

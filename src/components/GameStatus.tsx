@@ -7,10 +7,10 @@ interface GameStatusProps {
 
 const getPlayerName = (player: Player): string => {
     if (player === Player.Red) {
-        return 'Rot';
+        return 'Red';
     }
     if (player === Player.Blue) {
-        return 'Blau';
+        return 'Blue';
     }
     return '';
 };
@@ -18,12 +18,29 @@ const getPlayerName = (player: Player): string => {
 export const GameStatus = ({ gameState, message }: GameStatusProps) => {
     const statusText = message
         ?? (gameState.winner !== null
-            ? `${getPlayerName(gameState.winner)} gewinnt!`
+            ? `${getPlayerName(gameState.winner)} wins!`
             : gameState.isDraw
-                ? 'Unentschieden!'
-                : `${getPlayerName(gameState.currentPlayer)} ist am Zug.`);
+                ? "It's a draw!"
+                : `${getPlayerName(gameState.currentPlayer)}'s turn.`);
+
+    const isTurn = message == null && gameState.winner === null && !gameState.isDraw;
+    const statusClass = message != null
+        ? 'status-message'
+        : gameState.winner !== null
+            ? 'status-won'
+            : gameState.isDraw
+                ? 'status-draw'
+                : 'status-turn';
 
     return (
-        <p id="game-status" aria-live="polite">{statusText}</p>
+        <p id="game-status" className={statusClass} aria-live="polite">
+            {isTurn && (
+                <span
+                    className={`status-dot${gameState.currentPlayer === Player.Red ? ' red' : ' blue'}`}
+                    aria-hidden="true"
+                ></span>
+            )}
+            {statusText}
+        </p>
     );
 };

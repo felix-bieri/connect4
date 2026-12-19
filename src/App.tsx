@@ -8,7 +8,7 @@ import { GameActions } from './components/GameActions.js';
 import { LocalStorageActions, ServerStorageActions } from './components/StorageActions.js';
 
 const getErrorMessage = (error: unknown): string =>
-error instanceof Error ? error.message : 'Unbekannter Fehler';
+error instanceof Error ? error.message : 'Unknown error';
 
 export const App = () => {
     const { useState } = React;
@@ -32,36 +32,36 @@ export const App = () => {
     const handleLoadGame = async () => {
         try {
             setGameState(await loadGameState());
-            setMessage('Spiel vom Server geladen.');
+            setMessage('Game loaded from server.');
         } catch (error) {
-            setMessage(`Laden fehlgeschlagen: ${getErrorMessage(error)}`);
+            setMessage(`Load failed: ${getErrorMessage(error)}`);
         }
     };
 
     const handleSaveGame = async () => {
         try {
             await saveGameState(gameState);
-            setMessage('Spiel gespeichert.');
+            setMessage('Game saved to server.');
         } catch (error) {
-            setMessage(`Speichern fehlgeschlagen: ${getErrorMessage(error)}`);
+            setMessage(`Save failed: ${getErrorMessage(error)}`);
         }
     };
 
     const handleLoadFromStorage = () => {
         try {
             setGameState(loadGameStateFromLocalStorage());
-            setMessage('Spiel aus Local Storage geladen.');
+            setMessage('Game loaded from local storage.');
         } catch (error) {
-            setMessage(`Laden aus Local Storage fehlgeschlagen: ${getErrorMessage(error)}`);
+            setMessage(`Load from local storage failed: ${getErrorMessage(error)}`);
         }
     };
 
     const handleSaveToStorage = () => {
         try {
             saveGameStateToLocalStorage(gameState);
-            setMessage('Spiel in Local Storage gespeichert.');
+            setMessage('Game saved to local storage.');
         } catch (error) {
-            setMessage(`Speichern in Local Storage fehlgeschlagen: ${getErrorMessage(error)}`);
+            setMessage(`Save to local storage failed: ${getErrorMessage(error)}`);
         }
     };
 
@@ -85,8 +85,8 @@ export const App = () => {
         <main className="game">
         <h1>Connect Four</h1>
         <GameStatus gameState={gameState} message={message} />
-        <Board gameState={gameState} onColumnClick={makeMove} />
         <GameActions onNewGame={handleNewGame} onUndo={handleUndo} />
+        <Board gameState={gameState} onColumnClick={makeMove} />
         <LocalStorageActions onLoadGameLocalStorage={handleLoadFromStorage} onSaveGameLocalStorage={handleSaveToStorage} />
         <ServerStorageActions onLoadGameServer={handleLoadGame} onSaveGameServer={handleSaveGame} />
         </main>

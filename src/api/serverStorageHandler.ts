@@ -61,7 +61,7 @@ export const saveGameState = async (gameState: GameState): Promise<void> => {
 }
 
 const showRequestError = (action: string, statusView: HTMLElement, error: unknown) => {
-    const message = error instanceof Error ? error.message : 'Unbekannter Fehler';
+    const message = error instanceof Error ? error.message : 'Unknown error';
     statusView.textContent = `${action} fehlgeschlagen: ${message}`;
 }
 

@@ -1,8 +1,8 @@
 .board {
     display: grid;
     gap: 10px;
-    /*padding: 20px;
-    border-radius: 20px; */
+    padding: 10px;
+    border-radius: 16px;
     background: #bfbfbf;
 }
 
@@ -36,4 +36,9 @@
 
 .slot.blue {
     background: #2563eb;
+}
+
+.field:not(:disabled):hover .slot:not(.red):not(.blue) {
+    border-color: #8a929b;
+    background: #dde3e8;
 }

@@ -85,7 +85,7 @@ export const App = () => {
         <main className="game">
         <h1>Connect Four</h1>
         <GameStatus gameState={gameState} message={message} />
-        <GameActions onNewGame={handleNewGame} onUndo={handleUndo} />
+        <GameActions onNewGame={handleNewGame} onUndo={handleUndo} canUndo={gameState.moves.length > 0} />
         <Board gameState={gameState} onColumnClick={makeMove} />
         <LocalStorageActions onLoadGameLocalStorage={handleLoadFromStorage} onSaveGameLocalStorage={handleSaveToStorage} />
         <ServerStorageActions onLoadGameServer={handleLoadGame} onSaveGameServer={handleSaveGame} />

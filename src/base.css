@@ -55,8 +55,8 @@ h1 {
     background: #2563eb;
 }
 
-.field:disabled {
-    cursor: default;
+button:disabled {
+    cursor: not-allowed;
 }
 
 button {
@@ -74,7 +74,7 @@ button {
 .storage-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
+    gap: 10px;
     padding: 15px;
     border: 1px solid #d9dee3;
     border-radius: 10px;
@@ -83,10 +83,21 @@ button {
 
 .game-actions {
     margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.game-actions button {
+    background: #111111;
+    color: #f8fafc;
+}
+
+.game-actions button:disabled {
+    opacity: 0.5;
+    background: #1f2937;
 }
 
 .storage-actions {
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 .storage-title {

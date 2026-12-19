@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "clean": "node -e \"const fs=require('fs'),p=require('path');(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);e.isDirectory()?w(f):f.endsWith('.js')&&fs.unlinkSync(f)}})('src')\"",
+    "prebuild": "npm run clean",
     "build": "tsc",
     "lint": "eslint src",
     "start": "npm run build && node src/api/gameStateApi.js",

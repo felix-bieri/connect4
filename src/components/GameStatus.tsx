@@ -24,6 +24,6 @@ export const GameStatus = ({ gameState, message }: GameStatusProps) => {
                 : `${getPlayerName(gameState.currentPlayer)} ist am Zug.`);
 
     return (
-        <p aria-live="polite">{statusText}</p>
+        <p id="game-status" aria-live="polite">{statusText}</p>
     );
 };

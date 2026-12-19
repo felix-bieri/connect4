@@ -1,7 +1,7 @@
-import { playMove } from './game.js';
-import { Player, createInitialGameState } from './state.js';
-import { loadGameState, saveGameState, showRequestError } from './gameService.js';
-import { loadGameStateFromLocalStorage, saveGameStateToLocalStorage } from './api/storageHandler.js';
+import { playMove } from '../game.js';
+import { Player, createInitialGameState } from '../state.js';
+import { loadGameState, saveGameState, showRequestError } from '../api/serverStorageHandler.js';
+import { loadGameStateFromLocalStorage, saveGameStateToLocalStorage } from '../api/localStorageHandler.js';
 
 const boardView = document.querySelector<HTMLElement>('.board');
 const statusView = document.querySelector<HTMLElement>('#game-status');

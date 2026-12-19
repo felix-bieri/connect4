@@ -1,2 +1,2 @@
-export const CONNECT4_API_KEY = 'c4game';
-export const CONNECT4_DATA_KEY = 'connect4';
+export const CONNECT4_API_KEY = 'connect4-api-key';
+export const CONNECT4_DATA_KEY = 'connect4-data-key';

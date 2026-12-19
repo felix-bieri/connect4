@@ -1,5 +1,5 @@
-import { MAX_COLS, MAX_ROWS, Player, type GameState } from './state.js';
-import { CONNECT4_API_KEY, CONNECT4_DATA_KEY } from './api/apiConfig.js';
+import { MAX_COLS, MAX_ROWS, Player, type GameState } from '../state.js';
+import { CONNECT4_API_KEY, CONNECT4_DATA_KEY } from './apiConfig.js';
 
 const dataUrl = `/api/data/${CONNECT4_DATA_KEY}?api-key=${encodeURIComponent(CONNECT4_API_KEY)}`;
 
